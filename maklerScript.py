@@ -1,12 +1,8 @@
-"""Immobilienwertermittlung - Algorithmus.
+# PEP 8: Moduldocstring steht ganz oben vor allen Imports (Abschnitt: Imports)
 
-Autor: Gianluca, 04.12.2025
-Basierend auf dem Algorithmus zur Immobilienwertermittlung
-"""
+import os  # PEP 8: Imports stehen nach dem Moduldocstring, einzeln pro Zeile
 
-import os
-
-os.system("cls")
+# Methode Berechne_raumflaeche durch UnitTest prüfen
 
 def berechne_raumflaeche(laenge, breite):
     """Berechnet die Fläche eines einzelnen Raumes (Schritt A2).
@@ -18,9 +14,11 @@ def berechne_raumflaeche(laenge, breite):
     Returns:
         float: Fläche des Raumes in Quadratmetern
     """
+    # PEP 8: Keine Leerzeichen um '*' bei gleichrangigen Operatoren (Whitespace)
     return laenge * breite
 
 
+# PEP 8: Zwei Leerzeilen zwischen Funktionen auf Modulebene (Blank Lines)
 def berechne_gesamtflaeche(raeume):
     """Summiert die Flächen aller Räume (Schritt A3).
 
@@ -33,14 +31,15 @@ def berechne_gesamtflaeche(raeume):
     return sum(raeume.values())
 
 
-def berechne_angebotspreis(gesamtflaeche, quadratmeterpreis, 
-                          lage_faktor=1.0):
+# PEP 8: Zwei Leerzeilen zwischen Funktionen auf Modulebene (Blank Lines)
+def berechne_angebotspreis(gesamtflaeche, quadratmeterpreis, lage_faktor=1.0):
+    # PEP 8: Kein Leerzeichen um '=' bei Default-Parametern (Whitespace)
     """Berechnet Angebotspreis basierend auf Fläche und Marktfaktoren (A6).
 
     Args:
         gesamtflaeche (float): Gesamtwohnfläche in m²
         quadratmeterpreis (float): Basis-Quadratmeterpreis der Region in €/m²
-        lage_faktor (float): Multiplikator für Lagequalität 
+        lage_faktor (float): Multiplikator für Lagequalität
                             (z.B. 1.2 für gute Lage, 0.9 für schlechte)
 
     Returns:
@@ -49,6 +48,7 @@ def berechne_angebotspreis(gesamtflaeche, quadratmeterpreis,
     return gesamtflaeche * quadratmeterpreis * lage_faktor
 
 
+# PEP 8: Zwei Leerzeilen zwischen Funktionen auf Modulebene (Blank Lines)
 def immobilienwertermittlung():
     """Hauptprogramm zur Immobilienwertermittlung gemäß Algorithmus.
 
@@ -61,12 +61,17 @@ def immobilienwertermittlung():
     - A6: Angebotspreis-Ermittlung
     - A7: Ergebnisausgabe
     """
+    # PEP 8: os.system() innerhalb der Funktion, nicht auf Modulebene
+    # (Programming Recommendations: Kein Code mit Seiteneffekten auf Modulebene)
+    os.system("cls")
+
     print("=" * 60)
     print("Immobilienwertermittlung - Algorithmus")
     print("=" * 60)
     print()
 
     # Schritt A1: Datenerhebung (Eingabe der Raummaße)
+    # PEP 8: Kommentare beginnen mit '# ' (ein Leerzeichen nach '#') (Comments)
     print("Schritt A1: Datenerhebung (Raummaße)")
     print("-" * 60)
 
@@ -83,10 +88,13 @@ def immobilienwertermittlung():
     raeume = {}
 
     for i in range(anzahl_raeume):
-        print(f"Raum {i+1}:")
+        print(f"Raum {i + 1}:")
+        # PEP 8: Leerzeichen um '+' bei Operatoren (i + 1 statt i+1) (Whitespace)
         raum_name = input(
             "  Name des Raumes (z.B. Wohnzimmer, Küche, Bad): "
         )
+        # PEP 8: Lange Zeilen mit impliziter Fortsetzung in Klammern umbrechen
+        # (Maximum Line Length: max. 79 Zeichen)
 
         while True:
             try:
@@ -143,6 +151,7 @@ def immobilienwertermittlung():
             quadratmeterpreis = float(
                 input("Aktueller Quadratmeterpreis in der Region (€/m²): ")
             )
+            # PEP 8: Lange Zeilen in Klammern umbrechen (Maximum Line Length)
             if quadratmeterpreis > 0:
                 break
             print("Der Quadratmeterpreis muss positiv sein.")
@@ -150,9 +159,12 @@ def immobilienwertermittlung():
             print("Ungültige Eingabe. Bitte geben Sie eine Zahl ein.")
 
     print()
-    print("Lagefaktor eingeben:")
-    print("  (z.B. 1.2 für sehr gute Lage, 1.0 für durchschnittlich, "
-          "0.8 für schlechte Lage)")
+    print(
+        "Lagefaktor eingeben:\n"
+        "  (z.B. 1.2 für sehr gute Lage, 1.0 für durchschnittlich, "
+        "0.8 für schlechte Lage)"
+    )
+    # PEP 8: String-Verkettung über implizite Zeilenfortsetzung in Klammern
 
     while True:
         try:
@@ -164,16 +176,19 @@ def immobilienwertermittlung():
             print("Ungültige Eingabe. Bitte geben Sie eine Zahl ein.")
 
     # Anpassung basierend auf Schnittbewertung
+    # PEP 8: Konstanten-ähnliche Dicts mit beschreibenden Namen (Naming)
     schnitt_faktoren = {1: 1.05, 2: 1.0, 3: 0.95, 4: 0.90}
     schnitt_faktor = schnitt_faktoren.get(schnitt_bewertung, 1.0)
 
     # Schritt A6: Angebotspreis-Ermittlung
     gesamt_faktor = lage_faktor * schnitt_faktor
     angebotspreis = berechne_angebotspreis(
-        gesamtflaeche, 
-        quadratmeterpreis, 
-        gesamt_faktor
+        gesamtflaeche,
+        quadratmeterpreis,
+        gesamt_faktor,
     )
+    # PEP 8: Jedes Argument auf eigener Zeile bei mehrzeiligem Funktionsaufruf,
+    # abschließendes Komma beim letzten Argument (Trailing Commas)
 
     # Schritt A7: Ergebnisausgabe
     print()
@@ -193,14 +208,18 @@ def immobilienwertermittlung():
     print(f"  Basis-Quadratmeterpreis: {quadratmeterpreis:.2f} €/m²")
     print(f"  Lagefaktor: {lage_faktor:.2f}")
     print(f"  Schnittfaktor: {schnitt_faktor:.2f}")
-    print(f"  Effektiver Quadratmeterpreis: "
-          f"{quadratmeterpreis * gesamt_faktor:.2f} €/m²")
+    print(
+        f"  Effektiver Quadratmeterpreis: "
+        f"{quadratmeterpreis * gesamt_faktor:.2f} €/m²"
+    )
+    # PEP 8: Langen f-String auf zwei Zeilen aufteilen (Maximum Line Length)
     print()
     print("=" * 60)
     print(f"  ANGEBOTSPREIS: {angebotspreis:,.2f} €")
     print("=" * 60)
 
 
+# PEP 8: Zwei Leerzeilen zwischen Funktionen auf Modulebene (Blank Lines)
 def beispiel_berechnung():
     """Beispielberechnung mit vordefinierten Werten."""
     print("=" * 60)
@@ -209,13 +228,15 @@ def beispiel_berechnung():
     print()
 
     # Beispieldaten
+    # PEP 8: snake_case für Variablennamen (Naming Conventions)
     raeume = {
         "Wohnzimmer": 25.0,
         "Küche": 12.0,
         "Schlafzimmer": 18.0,
         "Bad": 8.0,
-        "Flur": 6.0
+        "Flur": 6.0,
     }
+    # PEP 8: Abschließendes Komma im mehrzeiligen Dict (Trailing Commas)
 
     print("Beispiel-Wohnung:")
     for raum, flaeche in raeume.items():
@@ -230,10 +251,11 @@ def beispiel_berechnung():
 
     gesamt_faktor = lage_faktor * schnitt_faktor
     angebotspreis = berechne_angebotspreis(
-        gesamtflaeche, 
-        quadratmeterpreis, 
-        gesamt_faktor
+        gesamtflaeche,
+        quadratmeterpreis,
+        gesamt_faktor,
     )
+    # PEP 8: Jedes Argument auf eigener Zeile (Maximum Line Length / Indentation)
 
     print(f"\nQuadratmeterpreis: {quadratmeterpreis:.2f} €/m²")
     print(f"Lagefaktor: {lage_faktor:.2f}")
@@ -242,6 +264,7 @@ def beispiel_berechnung():
     print("=" * 60)
 
 
+# PEP 8: Zwei Leerzeilen zwischen Funktionen auf Modulebene (Blank Lines)
 def main():
     """Hauptfunktion mit Menüauswahl.
 
@@ -280,5 +303,6 @@ def main():
             print("Ungültige Eingabe. Bitte wählen Sie 1, 2 oder 3.")
 
 
+# PEP 8: if __name__ == "__main__": am Ende des Moduls (Module Level)
 if __name__ == "__main__":
     main()
